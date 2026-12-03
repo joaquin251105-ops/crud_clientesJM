@@ -9,7 +9,13 @@ SECRET_KEY = 'django-insecure-icl$p4c*i6rz4+2d_8d4uat3nk%yz(a%b^e+6y+(h&(zxhoua=
 # En local puedes dejar DEBUG = True; en Render conviene poner DEBUG = False en variables de entorno
 DEBUG = True
 
-ALLOWED_HOSTS = ['*', '.onrender.com', 'localhost', '127.0.0.1']
+
+
+ALLOWED_HOSTS = [
+    'localhost',
+    '127.0.0.1',
+    '.onrender.com'
+]
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -107,4 +113,4 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # Redirecciones de autenticación (ajusta según tu urls.py final)
 LOGIN_URL = '/clientes/login/'
 LOGIN_REDIRECT_URL = '/'
-LOGOUT_REDIRECT_URL = '/clientes/login/'
+LOGOUT_REDIRECT_URL = '/login/'
