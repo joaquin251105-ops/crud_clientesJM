@@ -1,0 +1,165 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Película: Tu sitio para encontrar películas en Veracruz</title>
+    <link rel="stylesheet" href="{% static 'clientes/estilos.css' %}">
+    <link rel="stylesheet" href="{% static 'clientes/boxicons.min.css' %}">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+</head>
+<body>
+
+    <!-- Header agrupando logo y navegación -->
+    <header>
+        <div class="menu">
+            <a href="#inicio">Inicio</a>
+            <a href="#categoria">Categoría</a>
+            <a href="#aviso">Aviso</a>
+            <a href="#contacto" class="Contacto">Contacto</a>
+        </div>
+        <div class="menu2">
+            <a href="#"><i class='bx bxl-instagram'></i></a>
+            <a href="#"><i class='bx bxl-facebook'></i></a>
+            <div class="bx bx-menu" id="menu-icon"></div>
+        </div>
+    </header>
+
+    <!-- Sección Hero -->
+    <section class="hero" id="inicio">
+        <div class="hero-text" data-aos="fade-up">
+            <h5 id="typed"></h5>
+            <h1>Tu próxima película</h1>
+            <p>Descubre <br> Conoce las películas disponibles en cartelera ahora mismo</p>
+            <a href="#" class="btn">Crea tu cuenta</a>
+        </div>
+    </section>
+
+    <!-- Sección Columnas / Categorías -->
+    <section class="columnas" id="categoria">
+        <div class="col-content">
+            <!-- Tarjeta 1 -->
+            <article class="row" data-aos="zoom-out-right">
+                <div class="row-img">
+                    <img src="{% static 'clientes/sodi.jpg' %}" alt="Películas más buscadas">
+                </div>
+                <h4>Películas más buscadas</h4>
+            </article>
+            
+            <!-- Tarjeta 2 -->
+            <article class="row" data-aos="fade-up" data-aos-duration="1500">
+                <div class="row-img">
+                    <img src="{% static 'clientes/img/reseña.webp' %}" alt="Películas con mejor reseña">
+                </div>
+                <h4>Películas con mejor reseña</h4>
+            </article>
+
+            <!-- Tarjeta 3 -->
+            <article class="row" data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="1500">
+                <div class="row-img">
+                    <img src="{% static 'clientes/img/tickets.jpg' %}" alt="Reservación de boletos">
+                </div>
+                <h4>Reservación de boletos</h4>
+            </article>
+        </div>
+    </section>
+
+    <!-- Sección Swiper (Carrusel con imágenes 1.jpg, 2.jpg, 3.jpg) -->
+    <section class="carrusel-section">
+        <h2 class="titulo-seccion">Estrenos Destacados</h2>
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+                <!-- Slide 1 -->
+                <div class="swiper-slide">
+                    <article class="card-pelicula">
+                        <img src="{% static 'clientes/img/1.jpg' %}" alt="Película 1">
+                        <div class="card-info">
+                            <h3>Película 1</h3>
+                            <p>Acción / Ciencia Ficción</p>
+                            <a href="#" class="btn-card">Ver detalles</a>
+                        </div>
+                    </article>
+                </div>
+                <!-- Slide 2 -->
+                <div class="swiper-slide">
+                    <article class="card-pelicula">
+                        <img src="{% static 'clientes/img/2.jpg' %}" alt="Película 2">
+                        <div class="card-info">
+                            <h3>Película 2</h3>
+                            <p>Drama / Suspenso</p>
+                            <a href="#" class="btn-card">Ver detalles</a>
+                        </div>
+                    </article>
+                </div>
+                <!-- Slide 3 -->
+                <div class="swiper-slide">
+                    <article class="card-pelicula">
+                        <img src="{% static 'clientes/img/3.jpg' %}" alt="Película 3">
+                        <div class="card-info">
+                            <h3>Película 3</h3>
+                            <p>Comedia / Aventura</p>
+                            <a href="#" class="btn-card">Ver detalles</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+            
+            <!-- Paginación y botones de navegación -->
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-scrollbar"></div>
+        </div>
+    </section>
+
+    <!-- Sección Aviso -->
+    <section class="aviso" id="aviso">
+        <div class="aviso-img" data-aos="fade-right" data-aos-offset="200" data-aos-easing="ease-in-sine">
+            <img src="{% static 'clientes/img/trabajador.jpg' %}" alt="Reclutamiento de empleados">
+        </div>
+        <div class="aviso-text" data-aos="fade-left" data-aos-offset="200">
+            <h5>Recluta a tus mejores empleados</h5>
+            <h2>Publica tus vacantes</h2>
+            <p>Publica tus vacantes y encuentra a los mejores candidatos</p>
+            <a href="#" class="btn">Publica tu vacante</a>
+        </div>
+    </section>
+
+    <!-- Sección Contacto -->
+    <section class="contacto" id="contacto">
+        <div class="contacto-container" data-aos="zoom-in">
+            <h2>Contacto</h2>
+            <p>Envíanos un mensaje y nos pondremos en contacto contigo.</p>
+            <form id="contactForm" novalidate>
+                <div class="form-group">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" placeholder="Tu nombre completo">
+                </div>
+                <div class="form-group">
+                    <label for="correo">Correo electrónico:</label>
+                    <input type="email" id="correo" placeholder="ejemplo@correo.com">
+                </div>
+                <div class="form-group">
+                    <label for="mensaje">Mensaje:</label>
+                    <textarea id="mensaje" rows="4" placeholder="Escribe tu mensaje aquí..."></textarea>
+                </div>
+                <button type="submit" class="btn">Enviar</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Scripts al final del body -->
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="{% static 'clientes/js/script.js' %}"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true
+        });
+    </script>
+</body>
+</html>

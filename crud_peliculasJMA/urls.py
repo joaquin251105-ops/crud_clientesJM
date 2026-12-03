@@ -10,10 +10,14 @@ urlpatterns = [
     path('pdf/', views.generar_pdf_clientes, name='generar_pdf_clientes'),
 
     # Autenticación
-    path('login/', auth_views.LoginView.as_view(
-        template_name='registration/login.html',
-        redirect_authenticated_user=True,
-    ), name='login'),
+    path(
+        'login/',
+        auth_views.LoginView.as_view(
+            template_name='registration/login.html',
+            redirect_authenticated_user=True,
+        ),
+        name='login',
+    ),
     path('logout/', views.logout_view, name='logout'),
     path('register/', views.register, name='register'),
 ]

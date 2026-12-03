@@ -1,0 +1,437 @@
+/* Reset global */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Fuentes */
+@font-face {
+    font-family: 'Zilla';
+    src: url('fuentes/Zilla-Slab-Regular.ttf');
+    font-style: normal;
+    font-weight: 300;
+}
+
+@font-face {
+    font-family: 'Zilla';
+    src: url('fuentes/Zilla-Slab-Bold.ttf');
+    font-style: normal;
+    font-weight: bold;
+}
+
+body {
+    font-family: 'Zilla', sans-serif;
+    overflow-x: hidden;
+}
+
+/* Header */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    background: transparent;
+    padding: 20px 8%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: 0.4s ease all;
+}
+
+header.sticky {
+    padding: 12px 8%;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(15px);
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.menu a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1rem;
+    padding: 8px 12px;
+    transition: color 0.3s ease, border 0.3s ease;
+}
+
+.menu a:hover {
+    color: rgb(58, 186, 233);
+    border-bottom: 2px solid rgb(58, 186, 233);
+}
+
+.menu2 {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.menu2 a {
+    color: #ffffff;
+    font-size: 1.5rem;
+    text-decoration: none;
+}
+
+#menu-icon {
+    font-size: 30px;
+    color: #ffffff;
+    cursor: pointer;
+    display: none;
+    z-index: 1001;
+}
+
+/* Estructura general de Secciones */
+section {
+    width: 100%;
+    min-height: 100vh;
+    padding: 100px 10% 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Hero */
+.hero {
+    background: linear-gradient(to left,
+        rgba(137, 41, 73, 0.6),
+        rgba(67, 106, 172, 0.8),
+        rgba(67, 183, 184, 0.8)
+    ), url(img/imagen_pelicula.jpg);
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+}
+
+.hero-text h1 {
+    font-size: 4.5rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.hero-text p {
+    font-weight: 300;
+    font-size: 1.3rem;
+    margin-bottom: 25px;
+}
+
+.hero-text h5 {
+    font-weight: 300;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 32px;
+    background: #0d414e;
+    color: white;
+    border: 2px solid transparent;
+    font-size: 1rem;
+    transition: 0.4s ease all;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.btn:hover {
+    background: transparent;
+    color: #0d414e;
+    border-color: #0d414e;
+    transform: translateX(6px);
+}
+
+/* Sección Categorías / Columnas */
+.col-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2.5rem;
+    align-items: center;
+    text-align: center;
+}
+
+.row-img {
+    width: 180px;
+    height: 180px;
+    overflow: hidden;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.row-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.row-img:hover img {
+    transform: scale(1.15);
+}
+
+.col-content h4 {
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.col-content h4:hover {
+    color: rgb(58, 186, 233);
+}
+
+/* Sección Aviso */
+.aviso {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+}
+
+.aviso-img {
+    width: 50%;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.aviso-img img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.aviso-img:hover img {
+    transform: scale(1.05);
+}
+
+.aviso-text {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.aviso-text h5 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #0d414e;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.aviso-text h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: #000000;
+}
+
+.aviso-text p {
+    font-size: 1rem;
+    margin-bottom: 25px;
+    color: #333333;
+}
+
+/* Sección Carrusel Swiper */
+.carrusel-section {
+    min-height: auto;
+    padding: 60px 10%;
+    background-color: #0f172a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.titulo-seccion {
+    color: #ffffff;
+    font-size: 2rem;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.swiper {
+    width: 100%;
+    max-width: 1000px;
+    height: auto;
+    padding-bottom: 50px !important;
+}
+
+.swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    background: transparent; /* Transparente para que la tarjeta controle el fondo */
+    color: #fff;
+    border-radius: 8px;
+}
+
+/* Tarjetas (article.card-pelicula) */
+.card-pelicula {
+    background-color: #1e293b;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    width: 100%;
+    max-width: 260px; /* Limita el ancho de la tarjeta */
+    margin: 0 auto;
+}
+
+/* Control estricto de la imagen */
+.card-pelicula img {
+    width: 100%;
+    height: 320px; /* Altura fija para que la imagen no se abra demasiado */
+    object-fit: cover; /* Mantiene la proporción del póster sin deformarlo */
+    display: block;
+}
+
+/* Información de la tarjeta */
+.card-info {
+    padding: 15px;
+    color: #ffffff;
+}
+
+.card-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.card-info p {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin-bottom: 12px;
+}
+
+.btn-card {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: #e11d48;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.btn-card:hover {
+    background-color: #be123c;
+}
+
+/* Sección Contacto */
+.contacto {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f4f7f6;
+}
+
+.contacto-container {
+    width: 100%;
+    max-width: 600px;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.contacto-container h2 {
+    font-size: 2.2rem;
+    color: #0d414e;
+    margin-bottom: 10px;
+}
+
+.contacto-container p {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #333;
+}
+
+.form-group input,
+.form-group textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: rgb(58, 186, 233);
+}
+
+.contacto button.btn {
+    cursor: pointer;
+    border: none;
+    width: 100%;
+}
+
+/* Dispositivos Móviles y Tablets */
+@media (max-width: 960px) {
+    #menu-icon {
+        display: block;
+    }
+
+    .menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        background: #0f172a;
+        flex-direction: column;
+        justify-content: center;
+        padding: 50px;
+        transition: 0.4s ease all;
+    }
+
+    .menu.open {
+        right: 0;
+    }
+
+    .menu a {
+        font-size: 1.5rem;
+    }
+
+    section {
+        padding: 80px 6% 40px;
+    }
+
+    .hero-text h1 {
+        font-size: 3rem;
+    }
+
+    .aviso {
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .aviso-img, .aviso-text {
+        width: 100%;
+    }
+}
