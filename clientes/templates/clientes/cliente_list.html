@@ -21,7 +21,7 @@
         <div class="container">
             <h1>Lista de Clientes</h1>
             <form method="get">
-                <input type="text" name="q" placeholder="Buscar cliente">
+                <input type="text" name="q" placeholder="Buscar cliente" value="{{ request.GET.q }}">
                 <button type="submit">Buscar</button>
             </form>
             <table border="1">
@@ -30,6 +30,9 @@
                         <th>Nombre</th>
                         <th>Apellido</th>
                         <th>Fecha de Nacimiento</th>
+                        {% if user.is_authenticated %}
+                        <th>Opciones</th>
+                        {% endif %}
                     </tr>
                 </thead>
                 <tbody>
@@ -38,10 +41,16 @@
                             <td>{{ cliente.nombre }}</td>
                             <td>{{ cliente.apellidos }}</td>
                             <td>{{ cliente.fecha_nac }}</td>
+                            {% if user.is_authenticated %}
+                            <td>
+                                <a href="{% url 'update_cliente' cliente.pk %}">Editar</a> |
+                                <a href="{% url 'delete_cliente' cliente.pk %}">Eliminar</a>
+                            </td>
+                            {% endif %}
                         </tr>
                     {% empty %}
                         <tr>
-                            <td colspan="3">No hay clientes registrados.</td>
+                            <td colspan="{% if user.is_authenticated %}4{% else %}3{% endif %}">No hay clientes registrados.</td>
                         </tr>
                     {% endfor %}
                 </tbody>
